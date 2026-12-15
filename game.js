@@ -9,7 +9,7 @@ const HEROES = [
   { id: "gale",  name: "Gale",  icon: "🌪️", hp: 95,  atk: 15, beats: "terra" },
   { id: "terra", name: "Terra", icon: "🪨", hp: 140, atk: 12, beats: "volt" },
   { id: "volt",  name: "Volt",  icon: "⚡", hp: 90,  atk: 18, beats: "frost" },
-  { id: "frost", name: "Frost", icon: "❄️", hp: 105, atk: 15, beats: "ember" },
+  { id: "frost", name: "Frost", icon: "❄️", hp: 105, atk: 15, beats: "shade" },
   { id: "shade", name: "Shade", icon: "🌑", hp: 100, atk: 17, beats: "ember" },
 ];
 const byId = Object.fromEntries(HEROES.map(h => [h.id, h]));
