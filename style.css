@@ -1,0 +1,62 @@
+:root {
+  --bg: #0b1026; --panel: #161d3d; --panel2: #1e2750; --text: #eef1ff;
+  --muted: #9aa6d8; --accent: #57c7ff; --gold: #ffd257; --danger: #ff6b81;
+  --good: #5eeaa0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #24306e, var(--bg));
+  color: var(--text); min-height: 100vh; padding: 16px;
+}
+header { text-align: center; }
+h1 { letter-spacing: 3px; margin: 8px 0 0; font-size: clamp(28px, 5vw, 48px); }
+.tagline { color: var(--muted); margin: 4px 0 12px; }
+#hud { display: flex; gap: 24px; justify-content: center; font-size: 18px; }
+#hud b { color: var(--gold); }
+main { max-width: 980px; margin: 16px auto; display: grid; gap: 16px; }
+section { background: var(--panel); border: 1px solid #2b3770; border-radius: 14px; padding: 16px; }
+h2 { margin: 0 0 10px; font-size: 20px; }
+h2 small { color: var(--muted); font-size: 12px; font-weight: normal; }
+#ai-message { font-size: 18px; min-height: 24px; }
+.pred-row { display: grid; grid-template-columns: 90px 1fr 52px; align-items: center; gap: 10px; margin: 4px 0; }
+.pred-track { background: #0d1330; border-radius: 6px; height: 14px; overflow: hidden; }
+.pred-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .4s; }
+#teams { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: none; border: none; padding: 0; }
+.team { background: var(--panel); border: 1px solid #2b3770; border-radius: 14px; padding: 16px; }
+.slots { display: grid; gap: 8px; }
+.slot { background: var(--panel2); border-radius: 10px; padding: 10px 12px; min-height: 58px; }
+.slot .name { font-weight: 700; }
+.hp-track { background: #0d1330; height: 10px; border-radius: 5px; margin-top: 6px; overflow: hidden; }
+.hp-fill { height: 100%; background: var(--good); transition: width .3s; }
+.hp-fill.low { background: var(--danger); }
+.dead { opacity: .35; text-decoration: line-through; }
+#heroes { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.hero {
+  background: var(--panel2); color: var(--text); border: 2px solid #33418a;
+  border-radius: 12px; padding: 14px; cursor: pointer; text-align: left; font-size: 15px;
+}
+.hero:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+.hero:disabled { opacity: .35; cursor: not-allowed; }
+.hero .icon { font-size: 30px; }
+.hero .hname { font-weight: 800; font-size: 18px; display: block; margin: 4px 0; }
+.hero .stats { color: var(--muted); font-size: 13px; }
+.banned { outline: 2px dashed var(--danger); }
+#battle-log { height: 150px; overflow-y: auto; background: #0d1330; border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+#battle-log p { margin: 4px 0; }
+#ult-wrap { margin-top: 14px; text-align: center; }
+#ult-bar { position: relative; height: 22px; background: #0d1330; border-radius: 11px; overflow: hidden; }
+#ult-zone { position: absolute; left: 70%; width: 20%; top: 0; bottom: 0; background: rgba(255, 210, 87, .45); }
+#ult-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); }
+button {
+  background: var(--accent); color: #06263d; border: none; border-radius: 10px;
+  padding: 12px 22px; font-size: 17px; font-weight: 800; cursor: pointer; margin: 10px 6px 0;
+}
+button:hover { filter: brightness(1.1); }
+.hint { color: var(--muted); }
+#result { text-align: center; }
+#scout-report { background: #0d1330; border-radius: 10px; padding: 12px; margin: 12px 0; text-align: left; }
+#initials { text-transform: uppercase; width: 80px; padding: 8px; font-size: 16px; text-align: center; }
+#leaderboard { text-align: left; max-width: 320px; margin: 14px auto 0; }
+footer { text-align: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) { #teams { grid-template-columns: 1fr; } }
